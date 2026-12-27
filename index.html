@@ -588,7 +588,7 @@ function renderDetail(){
   let rw='';
   if(n===6&&selDay!==TODAY){
     const ph=unlocked[selDay],cp=coupons.find(c=>c.day===selDay);
-    rw=`<div class="win"><svg><use href="#i-star"/></svg><div><b>Journée parfaite ! Ton étoile est là.</b><span>${ph?'Et voici la photo de cette journée :':'Il n\u2019y a plus de photo en réserve. Demande à ton chéri d\u2019en ajouter !'}</span>`
+    rw=`<div class="win"><svg><use href="#i-star"/></svg><div><b>Journée parfaite ! Ton étoile est là.</b><span>${ph?'Et voici la photo de cette journée :':'Ta photo de cette journée arrive très bientôt 📸'}</span>`
       +(ph?`<img src="${purl(ph)}" alt="Ta photo" data-view="${ph}" data-cap="${esc(dlabel(selDay))}">`:'')
       +(cp?`<div class="ticket" style="margin-top:10px;color:var(--ink)"><span class="tl">Gage · ${cp.mile} jours parfaits</span><span class="tt">${esc(cp.text)}</span><span class="note">Retrouve-le dans Cadeaux.</span></div>`:'')
       +`</div></div>`;
@@ -757,7 +757,7 @@ function renderReward(n){
   const cp=awardToday();
   const cpHTML=cp?`<div class="ticket" style="margin-top:10px;color:var(--ink)"><span class="tl">Nouveau gage · ${cp.mile} jours parfaits</span><span class="tt">${esc(cp.text)}</span><span class="note">Retrouve-le dans Cadeaux.</span></div>`:'';
   const p=photoFor(TODAY);
-  if(!p){act.innerHTML='<span>Il n\u2019y a plus de photo en réserve. Demande à ton chéri d\u2019en ajouter !</span>'+cpHTML;return}
+  if(!p){act.innerHTML='<span>Ta photo de cette journée arrive très bientôt 📸</span>'+cpHTML;return}
   act.innerHTML=`<img src="${purl(p.asset)}" alt="Ta photo du jour" data-view="${p.asset}" data-cap="${esc(dlabel(TODAY))}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'La photo n\u2019a pas pu s\u2019afficher. Réessaie plus tard.'}))">`+cpHTML;
 }
 function renderAlbum(){
